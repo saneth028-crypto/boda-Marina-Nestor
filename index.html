@@ -171,12 +171,11 @@ input,select{
     </div>
 
     <div id="error" class="error">Completa tu nombre, la mesa asignada y selecciona Sí o No.</div>
-    <div id="success" class="success">Respuesta preparada. Abriendo WhatsApp…</div>
+    <div id="success" class="success">¡Respuesta registrada! Abriendo WhatsApp…</div>
 
     <button class="submit" type="button" onclick="submitRSVP()">Enviar confirmación</button>
     <p class="note">
-      La confirmación abrirá WhatsApp al <strong>(510) 789-8589</strong>.
-      También está preparada para conectarse con Google Sheets.
+      La respuesta se guardará en Google Sheets y después abrirá WhatsApp al <strong>(510) 789-8589</strong>.
     </p>
   </section>
 
@@ -237,7 +236,7 @@ input,select{
 <script>
 let attendance = "";
 const WHATSAPP_NUMBER = "15107898589";
-const GOOGLE_SCRIPT_URL = "";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw50cBV8NgjsOb5p_AONs6W2V-MecCc_VdJfS0UoXTAbbEWh1VFP0N9NFsDXgCBzxyw/exec";
 
 function choose(value){
   attendance = value;
