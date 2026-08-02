@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marina & Nestor | Invitación</title>
+<style>
+:root{
+  --gold:#b8873f;
+  --cream:#fffaf2;
+  --ink:#171717;
+  --green:#35653f;
+  --red:#8b3737;
+  --line:#dec69d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f3eee6,#fffaf2);
+  color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+}
+.page{max-width:760px;margin:auto;padding:18px}
+.card{
+  background:var(--cream);
+  border:1px solid var(--gold);
+  border-radius:28px;
+  padding:34px 20px;
+  box-shadow:0 12px 38px rgba(0,0,0,.1);
+}
+.center{text-align:center}
+.gold{color:var(--gold)}
+.kicker{letter-spacing:.28em;font-size:13px}
+h1{font-size:46px;font-weight:500;margin:10px 0}
+h2{margin:8px 0 14px}
+.intro{line-height:1.6}
+.deadline{
+  display:inline-block;
+  background:#f3e8d5;
+  border-radius:999px;
+  padding:10px 16px;
+}
+.box{
+  margin-top:25px;
+  padding:20px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+label{display:block;margin:14px 0 6px;font-weight:bold}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #bbb;
+  border-radius:10px;
+  font-size:16px;
+  background:white;
+}
+.answers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:12px;
+}
+.answers button{
+  padding:15px 10px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+#yes{background:var(--green)}
+#no{background:var(--red)}
+.answers button.active{outline:4px solid #d8b66c}
+.submit{
+  width:100%;
+  margin-top:18px;
+  padding:16px;
+  border:0;
+  border-radius:12px;
+  background:#23783e;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+}
+.error,.success{
+  display:none;
+  margin-top:12px;
+  padding:11px;
+  border-radius:9px;
+  text-align:center;
+}
+.error{background:#ffe8e5;color:#8a3028}
+.success{background:#e8f6eb;color:#22572d}
+.details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:22px;
+}
+.detail{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  text-align:center;
+  line-height:1.5;
+}
+.full{grid-column:1/-1}
+.icon{font-size:31px;margin-bottom:5px}
+.map{
+  display:inline-block;
+  margin-top:10px;
+  color:#7a531d;
+  font-weight:bold;
+}
+.note{
+  font-size:13px;
+  color:#666;
+  text-align:center;
+  line-height:1.5;
+}
+@media(max-width:560px){
+  h1{font-size:37px}
+  .answers,.details{grid-template-columns:1fr}
+  .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<main class="card">
+  <header class="center">
+    <div class="kicker">NOS CASAMOS</div>
+    <h1>Marina <span class="gold">&</span> Nestor</h1>
+    <p class="intro">Queremos celebrar este día tan especial contigo.</p>
+    <h2 class="gold">¿Nos acompañas?</h2>
+    <p class="deadline">Confirma antes del <strong>22 de agosto de 2026</strong></p>
+  </header>
+
+  <section class="box">
+    <h2 class="center">Confirma tu asistencia</h2>
+
+    <label for="name">Nombre completo</label>
+    <input id="name" type="text" placeholder="Escribe tu nombre">
+
+    <label for="count">Número de personas que asistirán</label>
+    <select id="count">
+      <option value="1">1 persona</option>
+      <option value="2">2 personas</option>
+      <option value="3">3 personas</option>
+      <option value="4">4 personas</option>
+      <option value="5">5 personas</option>
+      <option value="6">6 personas</option>
+      <option value="7">7 personas</option>
+      <option value="8">8 personas</option>
+      <option value="9">9 personas</option>
+      <option value="10">10 personas</option>
+      <option value="11">11 personas</option>
+      <option value="12">12 personas</option>
+    </select>
+
+    <label for="tableName">¿A nombre de quién está asignada tu mesa?</label>
+    <input id="tableName" type="text" placeholder="Ejemplo: Familia López o Juan Pérez">
+
+    <label>¿Asistirás?</label>
+    <div class="answers">
+      <button id="yes" type="button" onclick="choose('Sí, asistiré')">✓ Sí, asistiré</button>
+      <button id="no" type="button" onclick="choose('No podré asistir')">✕ No podré asistir</button>
+    </div>
+
+    <div id="error" class="error">Completa tu nombre, la mesa asignada y selecciona Sí o No.</div>
+    <div id="success" class="success">¡Respuesta registrada! Abriendo WhatsApp…</div>
+
+    <button class="submit" type="button" onclick="submitRSVP()">Enviar confirmación</button>
+    <p class="note">
+      La confirmación abrirá WhatsApp al <strong>(510) 789-8589</strong>.
+      También está preparada para conectarse con Google Sheets.
+    </p>
+  </section>
+
+  <section class="details">
+    <div class="detail">
+      <div class="icon">📅</div>
+      <strong>Fecha</strong><br>
+      12 de septiembre de 2026
+    </div>
+
+    <div class="detail">
+      <div class="icon">🕑</div>
+      <strong>Hora de la misa</strong><br>
+      2:00 PM
+    </div>
+
+    <div class="detail full">
+      <div class="icon">⛪</div>
+      <strong>Iglesia San Luis Beltrán</strong><br>
+      1410 100th Ave<br>
+      Oakland, CA 94603<br>
+      <a class="map" target="_blank"
+         href="https://www.google.com/maps/search/?api=1&query=Iglesia+San+Luis+Beltran+1410+100th+Ave+Oakland+CA+94603">
+        Abrir iglesia en Google Maps
+      </a>
+    </div>
+
+    <div class="detail full">
+      <div class="icon">🎉</div>
+      <strong>Recepción</strong><br>
+      Las Palmas Event Center<br>
+      9305 Railroad Ave<br>
+      Oakland, CA 94603<br>
+      <a class="map" target="_blank"
+         href="https://www.google.com/maps/search/?api=1&query=Las+Palmas+Event+Center+9305+Railroad+Ave+Oakland+CA+94603">
+        Abrir recepción en Google Maps
+      </a>
+    </div>
+
+    <div class="detail">
+      <div class="icon">🖤</div>
+      <strong>Código de vestimenta</strong><br>
+      Color negro<br>
+      Tejana y botas son bienvenidas
+    </div>
+
+    <div class="detail">
+      <div class="icon">✉️</div>
+      <strong>Lluvia de sobres $</strong><br>
+      Tu presencia es el mejor regalo. Si deseas apoyarnos, agradecemos tu lluvia de sobres.
+    </div>
+  </section>
+
+  <h2 class="center gold" style="margin-top:26px">¡Te esperamos!</h2>
+</main>
+</div>
+
+<script>
+let attendance = "";
+const WHATSAPP_NUMBER = "15107898589";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw50cBV8NgjsOb5p_AONs6W2V-MecCc_VdJfS0UoXTAbbEWh1VFP0N9NFsDXgCBzxyw/exec";
+
+function choose(value){
+  attendance = value;
+  document.getElementById("yes").classList.toggle("active", value.startsWith("Sí"));
+  document.getElementById("no").classList.toggle("active", value.startsWith("No"));
+  document.getElementById("error").style.display = "none";
+}
+
+async function submitRSVP(){
+  const name = document.getElementById("name").value.trim();
+  const count = document.getElementById("count").value;
+  const tableName = document.getElementById("tableName").value.trim();
+
+  if(!name || !tableName || !attendance){
+    document.getElementById("error").style.display = "block";
+    return;
+  }
+
+  const data = {
+    nombre:name,
+    asistencia:attendance,
+    personas:count,
+    mesa:tableName,
+    fechaRegistro:new Date().toLocaleString("es-US")
+  };
+
+  if(GOOGLE_SCRIPT_URL){
+    try{
+      await fetch(GOOGLE_SCRIPT_URL,{
+        method:"POST",
+        mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify(data)
+      });
+    }catch(error){
+      console.log("No se pudo guardar en Google Sheets",error);
+    }
+  }
+
+  document.getElementById("success").style.display = "block";
+
+  const message =
+    `Hola, soy ${name}. Mi respuesta para la boda de Marina y Nestor del 12 de septiembre de 2026 es: ${attendance}. Número de personas: ${count}. Mesa asignada con: ${tableName}.`;
+
+  setTimeout(()=>{
+    window.location.href =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  },500);
+}
+</script>
+</body>
+</html>
